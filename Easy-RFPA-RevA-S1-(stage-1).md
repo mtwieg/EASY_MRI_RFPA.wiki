@@ -7,6 +7,9 @@ Unblanking duty cycle should be limited to <5% with natural convection. Higher d
 ## Recommended tools
 * Benchtop DC power supply capable of providing 48VDC. Preferably with an adjustable current limit.
 * Digital oscilloscope, preferably with four channels.
+* Function generator(s) capable of simultaneously generating a logic pulse and a sine wave carrier. 
+* 50 ohm attenuator rated for at least 100W
+ 
 ## RFPA connections
 It's advisable to test initially with the large electrolytic capacitor C401 depopulated. C401 is only necessary when operating with high duty cycle and peak power levels.
 Connect the RFPA output (J102) to a 50 ohm attenuator. The attenuator should be rated for the appropriate peak power levels (at least 200W).
