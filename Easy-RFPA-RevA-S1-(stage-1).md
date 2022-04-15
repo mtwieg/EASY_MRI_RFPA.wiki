@@ -4,7 +4,7 @@ Under these bias conditions, the FETs should tolerate unblanking pulses up to 2m
 Unblanking duty cycle should be limited to <5% with natural convection. Higher duty cycles are possible with forced air.
 
 # First-time setup:
-First-time setup:
+## First-time setup:
 It's advisable to test initially with the large electrolytic capacitor C401 depopulated.
 Connect the RFPA output (J102) to a 50 ohm attenuator. The attenuator should be rated for the appropriate peak power levels (at least 200W).
 It's also advisable to connect the RFPA input (J101) with a 50ohm attenuator during initial testing. A general 1W-rated attenuator should work for this.
