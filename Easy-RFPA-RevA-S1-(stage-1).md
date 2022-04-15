@@ -34,6 +34,15 @@ Connect the output of the RFPA (after the power attenuator) to an oscilloscope c
 Set up another function generator to produce a sinewave carrier at the intended operating frequency of the RFPA. Initially, the amplitude of this carrier can be low (example, +10dBm into a 50ohm load). Connect this function generator to the RFPA input (J101).
 Connect the carrier output to the RFPA input (through the input attenuator, if used).
 You should observe that the RFPA output is producing pulsed RF. The shape of the pulse will be somewhat rounded due to the response time of the bias circuitry.
+From here, you can adjust the stimulus to the unblanking and RF inputs in order to observe its performance.
+
+But be warned! The RevA design lacks advanced self-protection features!
+User is responsible for limiting unblanking duty cycle and bias voltage/current
+Current design is tested under following conditions:
+Supply voltage VB: 48V
+Bias current: 1.1A (in each FET)
+Max duty cycle: 3.5% (500us, 70Hz rep rate, passive convection)
+Max pulse width: 1ms
 
 
 
