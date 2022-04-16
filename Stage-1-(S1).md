@@ -7,3 +7,4 @@ Unblanking duty cycle should be limited to <5% with natural convection. Higher d
 ## 1dB compression point
 
 ## Small signal frequency response (S21)
+https://github.com/mtwieg/EASY_MRI_RFPA/blob/main/Measurements%20and%20characterization/S21_vs_frequency/S21_vs_f_plot_v2.png?raw=true
