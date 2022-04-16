@@ -15,8 +15,11 @@ Confirm the two green LEDs (LED401 and LED402) are illuminated, and the yellow L
 ## Bias adjustment
 5. Set up a function generator to produce a 0-5V pulse into a high-impedance load. Set the pulse frequency to 10Hz, and the pulse width to 200us.
 6. Apply the function generator's pulse output to the RFPA via BNC connector J302. The yellow LED (LED301) should visibly flicker according to the pulse frequency and duration.
-7. Using an oscilloscope, probe the source voltage of either power FET. Testpoints TP5, TP6, TP14, or TP15 will work for this. It's also advisable to connect the function generator's pulse output to another scope channel and use that as a trigger source.
-8. While probing the source voltage, slowly raise the gate bias voltage by turning the gate bias offset trimmer (R301) clockwise. You should observe a pulse on the source voltage. 
+7. Using an oscilloscope, probe the gate voltage of one of the power FETs. Testpoints TP1, TP3, TP7, or TP9 can be used. Also probe source voltage of the power FET. Testpoints TP5, TP6, TP14, or TP15 can be used. It's also advisable to connect the function generator's pulse output to another scope channel and use that as a trigger source.
+8. Observe that the gate voltage is pulsing high with the unblanking pulse. The amplitude of the gate pulse should be twice the voltage from the trimmer R301.
+8. While probing the source voltage, slowly raise the gate bias voltage by turning the gate bias offset trimmer (R301) clockwise. You should observe the amplitude of the gate pulse growing, and eventually the source voltage will also show a pulse shape. The amplitude of the source voltage pulse indicates the bias current in the FET: 
+Ids=Vs/Rs
+Where Vs is the source voltage, Rs is the source degeneration resistance, and Ids is the FET's drain-source bias current.
 (scope capture goes here)
 
 9. Continue increasing the gate bias voltage until the top of the source pulse is the right amplitude:
