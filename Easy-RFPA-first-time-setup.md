@@ -30,6 +30,7 @@ Below is an example of typical waveforms taken from the S2 RFPA.
 
 9. Continue increasing the gate bias voltage until the top of the source pulse is the right amplitude:
 (bias table goes here)
+
 | Command | Description |
 | --- | --- |
 | git status | List all new or modified files |
