@@ -1,0 +1,1 @@
+Stage 2 (S2) was designed for a PEP near 200W. S2 uses two push-pull pairs of IRF630. Intended bias conditions are VB=48V, and Ids=3.1A in each FET. Under these bias conditions, the FETs should tolerate unblanking pulses up to 1ms in duration. Unblanking duty cycle should be limited to <3.5% with natural convection. Higher duty cycles are possible with forced air.
