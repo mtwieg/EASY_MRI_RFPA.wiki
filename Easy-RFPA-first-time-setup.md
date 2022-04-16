@@ -40,7 +40,11 @@ Below is an example of typical waveforms taken from the S2 RFPA. Note the differ
 
 ## I here a clicking sound when applying unblanking pulses! What's going on??
 This is normal and not a problem. Here's a brief explanation:
+
 The pulsing bias current will cause the bias voltage VB to droop (see ch4 trace on the scope capture above). VB is bypassed by several 10uF ceramic capacitors. These capacitors use a class 2 dielectric (X7S), which has piezoelectric properties, so the droop in the bias voltage causes them to expand and contract. Installing C401 should reduce the voltage droop somewhat, and thus the volume of the sound. Replacing the capacitors with a non-class 2 dielectrics (such as polypropylene film, or NPO) capacitors should eliminate the sound. However the replacements will be far larger than the original capacitors. Alternatively, one could try using a similar dielectric with a more "flexible" termination style, [see here for more details](https://www.murata.com/en-us/products/capacitor/ceramiccapacitor/library/apps/notepc). 
+
+Be aware that the LC filter for VB was carefully designed to be critically damped. Modifying it too much may produce... unforeseen consequences.
+
 Anyways, the sound doesn't doesn't indicate any problem with the amplifier, and can be ignored.
 
 ## Apply RF input
