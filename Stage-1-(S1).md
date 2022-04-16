@@ -10,6 +10,7 @@ S1 is the blue trace in the plot below:
 
 ## 1dB compression point
 S1 is the blue trace in the plot below. This data was collected with a carrier frequency of 5.1MHz.
+When characterizing S1, S2 was used as a preamplifier on S1's input.
 <img src="https://github.com/mtwieg/EASY_MRI_RFPA/blob/main/Measurements%20and%20characterization/OP1dB/OP1dB_fundamental_plot.png?raw=true" width="640">
 
 
