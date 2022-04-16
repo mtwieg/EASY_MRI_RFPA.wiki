@@ -48,11 +48,11 @@ Be aware that the LC filter for VB was carefully designed to be critically dampe
 Anyways, the sound doesn't doesn't indicate any problem with the amplifier, and can be ignored.
 
 ## Apply RF input
-10. Connect the output of the RFPA (after the power attenuator) to an oscilloscope channel.
-11. Set up another function generator to produce a sinewave carrier at the intended operating frequency of the RFPA. Initially, the amplitude of this carrier can be low (example, +10dBm into a 50ohm load). Connect this function generator to the RFPA input (J101).
-12. Connect the carrier output to the RFPA input (through the input attenuator, if used).
+11. Connect the output of the RFPA (after the power attenuator) to an oscilloscope channel.
+12. Set up another function generator to produce a sinewave carrier at the intended operating frequency of the RFPA. Initially, the amplitude of this carrier can be low (example, +10dBm into a 50ohm load). Connect this function generator to the RFPA input (J101).
+13. Connect the carrier output to the RFPA input (through the input attenuator, if used).
 You should observe that the RFPA output is producing pulsed RF. The shape of the pulse will be somewhat rounded due to the response time of the bias circuitry.
-13. From here, you can adjust the stimulus to the unblanking and RF inputs in order to observe its performance.
+14. From here, you can adjust the stimulus to the unblanking and RF inputs in order to observe its performance.
 
 But be warned! The RevA design lacks advanced self-protection features!
 User is responsible for limiting unblanking duty cycle and bias voltage/current
