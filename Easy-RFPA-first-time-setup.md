@@ -1,4 +1,4 @@
-# First-time setup:
+This page describes the recommended procedure for setting up an RFPA board for the first time.
 ## Recommended tools
 * Benchtop DC power supply capable of providing 48VDC. Preferably with an adjustable current limit.
 * Digital oscilloscope, preferably with four channels.
