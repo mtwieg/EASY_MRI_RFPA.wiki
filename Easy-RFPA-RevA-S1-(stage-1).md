@@ -11,8 +11,8 @@ Unblanking duty cycle should be limited to <5% with natural convection. Higher d
 * 50 ohm attenuator rated for at least 100W
  
 ## RFPA connections
-It's advisable to test initially with the large electrolytic capacitor C401 depopulated. C401 is only necessary when operating with high duty cycle and peak power levels.
-Connect the RFPA output (J102) to a 50 ohm attenuator. The attenuator should be rated for the appropriate peak power levels (at least 200W).
+1. It's advisable to test initially with the large electrolytic capacitor C401 depopulated. C401 is only necessary when operating with high duty cycle and peak power levels.
+2. Connect the RFPA output (J102) to a 50 ohm attenuator. The attenuator should be rated for the appropriate peak power levels (at least 200W).
 It's also advisable to connect the RFPA input (J101) with a 50ohm attenuator during initial testing. A general 1W-rated attenuator should work for this.
 Apply 48VDC to the amplifier with screw terminal block J401. Set current limit to around 0.1A.
 Confirm the two green LEDs (LED401 and LED402) are illuminated, and the yellow LED (LED301) is dark.
