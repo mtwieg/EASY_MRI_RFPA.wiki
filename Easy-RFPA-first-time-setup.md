@@ -25,8 +25,9 @@ Below is an example of typical waveforms taken from the S2 RFPA.
 * Ch1 (yellow): Voltage at testpoint TP12
 * Ch2 (blue): Gate voltage at TP1
 * Ch3 (pink): Source voltage at TP5
-* Ch4 (green): Drain voltage at TP2
-[[https://github.com/mtwieg/EASY_MRI_RFPA/blob/main/Measurements%20and%20characterization/scope_captures_04_05_22/001_rfpa02_biaspulse000.png|alt=octocat]]
+* Ch4 (green): Drain voltage at TP2 (AC coupled)
+
+<img src="https://github.com/mtwieg/EASY_MRI_RFPA/blob/main/Measurements%20and%20characterization/scope_captures_04_05_22/001_rfpa02_biaspulse000.png" width="512">
 
 9. Continue increasing the gate bias voltage until the top of the source pulse is the right amplitude. The following table shows the final settings for the S1 and S2 RFPA versions.
 
