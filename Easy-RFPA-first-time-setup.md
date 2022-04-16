@@ -30,6 +30,10 @@ Below is an example of typical waveforms taken from the S2 RFPA.
 
 9. Continue increasing the gate bias voltage until the top of the source pulse is the right amplitude:
 (bias table goes here)
+| Command | Description |
+| --- | --- |
+| git status | List all new or modified files |
+| git diff | Show file differences that haven't been staged |
 
 Note: As the bias current increases, you may hear a clicking sound from the RFPA. This sound is produced by the 10uF ceramic capacitors on the drain bias voltage (VB). The sound doesn't doesn't indicate any problem. Installing C401 should reduce the volume of the sound somewhat. Replacing the capacitors with a non-class 2 dielectric (such as polypropylene film) capacitors should eliminate the sound. However the replacements will be far larger than the original capacitors...
 
