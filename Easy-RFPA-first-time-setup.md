@@ -28,8 +28,7 @@ Below is an example of typical waveforms taken from the S2 RFPA.
 * Ch4 (green): Drain voltage at TP2
 [[https://github.com/mtwieg/EASY_MRI_RFPA/blob/main/Measurements%20and%20characterization/scope_captures_04_05_22/001_rfpa02_biaspulse000.png|alt=octocat]]
 
-9. Continue increasing the gate bias voltage until the top of the source pulse is the right amplitude:
-(bias table goes here)
+9. Continue increasing the gate bias voltage until the top of the source pulse is the right amplitude. The following table shows the final settings for the S1 and S2 RFPA versions.
 
 | Command | S1 | S2 |
 | --- | --- | --- |
@@ -39,7 +38,9 @@ Below is an example of typical waveforms taken from the S2 RFPA.
 | Source voltage Vs | 1.87V | 2.19V |
 | Bias current Ids | 1.30A | 3.10A |
 
-Note: As the bias current increases, you may hear a clicking sound from the RFPA. This sound is produced by the 10uF ceramic capacitors on the drain bias voltage (VB). The sound doesn't doesn't indicate any problem. Installing C401 should reduce the volume of the sound somewhat. Replacing the capacitors with a non-class 2 dielectric (such as polypropylene film) capacitors should eliminate the sound. However the replacements will be far larger than the original capacitors...
+## I here a clicking sound when applying unblanking pulses! What's going on??
+Note: As the bias current increases, you may hear a clicking sound from the RFPA. This sound is produced by the 10uF ceramic capacitors bypassing the drain bias voltage (VB). These capacitors use a class 2 dielectric (X7S), which has piezoelectric properties, so the droop in the bias voltage (see ch4 trace on the scope capture above) causes them to expand and contract. Installing C401 should reduce the voltage droop somewhat, and thus the volume of the sound. Replacing the capacitors with a non-class 2 dielectrics (such as polypropylene film) capacitors should eliminate the sound. However the replacements will be far larger than the original capacitors. Alternatively, one could try using a similar dielectric with a more "flexible" termination style, [see here for more details](https://www.murata.com/en-us/products/capacitor/ceramiccapacitor/library/apps/notepc). 
+Anyways, the sound doesn't doesn't indicate any problem with the amplifier, and can be ignored.
 
 ## Apply RF input
 10. Connect the output of the RFPA (after the power attenuator) to an oscilloscope channel.
