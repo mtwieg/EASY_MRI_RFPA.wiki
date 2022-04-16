@@ -20,16 +20,7 @@ Confirm the two green LEDs (LED401 and LED402) are illuminated, and the yellow L
 8. While probing the source voltage, slowly raise the gate bias voltage by turning the gate bias offset trimmer (R301) clockwise. You should observe the amplitude of the gate pulse growing, and eventually the source voltage will also show a pulse shape. The amplitude of the source voltage pulse indicates the bias current in the FET: 
 Ids=Vs/Rs
 Where Vs is the source voltage, Rs is the source degeneration resistance, and Ids is the FET's drain-source bias current.
-
-Below is an example of typical waveforms taken from the S2 RFPA.
-* Ch1 (yellow): Voltage at testpoint TP12
-* Ch2 (blue): Gate voltage at TP1
-* Ch3 (pink): Source voltage at TP5
-* Ch4 (green): Drain voltage at TP2 (AC coupled)
-
-<img src="https://github.com/mtwieg/EASY_MRI_RFPA/blob/main/Measurements%20and%20characterization/scope_captures_04_05_22/001_rfpa02_biaspulse000.png" width="512">
-
-9. Continue increasing the gate bias voltage until the top of the source pulse is the right amplitude. The following table shows the final settings for the S1 and S2 RFPA versions.
+10. Continue increasing the gate bias voltage until the top of the source pulse is the right amplitude. The following table shows the final settings for the S1 and S2 RFPA versions.
 
 | Command | S1 | S2 |
 | --- | --- | --- |
@@ -38,6 +29,14 @@ Below is an example of typical waveforms taken from the S2 RFPA.
 | Source resistance Rs | 1.44 | 0.707 |
 | Source voltage Vs | 1.87V | 2.19V |
 | Bias current Ids | 1.30A | 3.10A |
+
+Below is an example of typical waveforms taken from the S2 RFPA. Note the different vertical scales on the traces!
+* Ch1 (yellow): Voltage at testpoint TP12
+* Ch2 (blue): Gate voltage at TP1
+* Ch3 (pink): Source voltage at TP5
+* Ch4 (green): Drain voltage at TP2 (AC coupled)
+
+<img src="https://github.com/mtwieg/EASY_MRI_RFPA/blob/main/Measurements%20and%20characterization/scope_captures_04_05_22/001_rfpa02_biaspulse000.png" width="512">
 
 ## I here a clicking sound when applying unblanking pulses! What's going on??
 Note: As the bias current increases, you may hear a clicking sound from the RFPA. This sound is produced by the 10uF ceramic capacitors bypassing the drain bias voltage (VB). These capacitors use a class 2 dielectric (X7S), which has piezoelectric properties, so the droop in the bias voltage (see ch4 trace on the scope capture above) causes them to expand and contract. Installing C401 should reduce the voltage droop somewhat, and thus the volume of the sound. Replacing the capacitors with a non-class 2 dielectrics (such as polypropylene film) capacitors should eliminate the sound. However the replacements will be far larger than the original capacitors. Alternatively, one could try using a similar dielectric with a more "flexible" termination style, [see here for more details](https://www.murata.com/en-us/products/capacitor/ceramiccapacitor/library/apps/notepc). 
