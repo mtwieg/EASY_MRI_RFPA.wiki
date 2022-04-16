@@ -5,3 +5,7 @@ Set the oscilloscope to measure the RMS output voltage of the RFPA during the mi
 Vary the carrier frequency and repeat the measurement as many times as desired. 
 
 # Output compression point (OP1dB)
+The compression point is measured by sweeping the input power level while measuring the output power level. To reach the compression point, it may be necessary to use a preamplifier between the device under test and the function generator. Another Easy RFPA can be used for this purpose.
+Start with the first-time setup procedure, with a preamplifier if necessary.
+First, the small signal gain of the DUT must be measured.
+....
