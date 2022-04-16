@@ -33,11 +33,11 @@ Below is an example of typical waveforms taken from the S2 RFPA.
 
 | Command | S1 | S2 |
 | --- | --- | --- |
-| Vtrimmer | 1V | 2V |
-| Vg | 1V | 2V |
-| Rs | 1.44 | 0.707 |
-| Vs | 1V | 2V |
-| Ids | 1.4 | 2V |
+| Trimmer voltage Vtrim | 3.49V | 3.35V |
+| Gate Voltage Vg | 6.95V | 6.72V |
+| Source resistance Rs | 1.44 | 0.707 |
+| Source voltage Vs | 1.87V | 2.19V |
+| Bias current Ids | 1.30A | 3.10A |
 
 Note: As the bias current increases, you may hear a clicking sound from the RFPA. This sound is produced by the 10uF ceramic capacitors on the drain bias voltage (VB). The sound doesn't doesn't indicate any problem. Installing C401 should reduce the volume of the sound somewhat. Replacing the capacitors with a non-class 2 dielectric (such as polypropylene film) capacitors should eliminate the sound. However the replacements will be far larger than the original capacitors...
 
