@@ -20,8 +20,13 @@ Confirm the two green LEDs (LED401 and LED402) are illuminated, and the yellow L
 8. While probing the source voltage, slowly raise the gate bias voltage by turning the gate bias offset trimmer (R301) clockwise. You should observe the amplitude of the gate pulse growing, and eventually the source voltage will also show a pulse shape. The amplitude of the source voltage pulse indicates the bias current in the FET: 
 Ids=Vs/Rs
 Where Vs is the source voltage, Rs is the source degeneration resistance, and Ids is the FET's drain-source bias current.
+
+Below is an example of typical waveforms taken from the S2 RFPA.
+* Ch1 (yellow): Voltage at testpoint TP12
+* Ch2 (blue): Gate voltage at TP1
+* Ch3 (pink): Source voltage at TP5
+* Ch4 (green): Drain voltage at TP2
 [[https://github.com/mtwieg/EASY_MRI_RFPA/blob/main/Measurements%20and%20characterization/scope_captures_04_05_22/001_rfpa02_biaspulse000.png|alt=octocat]]
-(scope capture goes here)
 
 9. Continue increasing the gate bias voltage until the top of the source pulse is the right amplitude:
 (bias table goes here)
