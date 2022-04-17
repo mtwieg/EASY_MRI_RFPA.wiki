@@ -2,6 +2,8 @@ The Easy RFPA was designed using SPICE circuit simulations using LTspice, a free
 
 This page gives a brief overview of how to run the simulations, for new users of LTspice.
 
+For general help using LTwiki, I recommend [LTwiki](https://ltwiki.org/index.php?title=Main_Page), an unofficial user community. LTspice's built-in help files are also surprisingly useful for getting info about specific topics. Press F1 to bring up the help search window (try typing in ".ac". It should list a page documenting the AC analysis).
+
 ## Overview of simulation files
 The LTSPICE simulations directory contains all the necessary files to run the simulations (aside from the installation of LTspice itself).
 There are several pre-made schematic files (.asc extension) set up for different purposes. 
@@ -31,6 +33,24 @@ All we want to do is comment out the line starting with ".ac" and uncomment the 
 Once again, run the simulation by clicking the "Run" button on the toolbar. It should complete in a few seconds. Some nonsense may show up in the waveform window, since it was still configured for showing AC analysis results.
 
 Select the waveform window, and once again select Plot Settings > Open Plot Settings File. This time, select "general_tran_plots_twoperiods.plt". A of time-domain waveforms should appear, showing a single RF pulse. The waveforms include the gate, drain, and source voltages of one of the power FETs. 
+
+### Zooming in
+
+This simulation logs data for the entire pulse. But for viewing the high-frequency waveforms, it's better to zoom in on just a few AC cycles. This can be done by adjusting the waveform window (click-drag over a region you want to zoom in on). But often it's better to tell the simulation to only log data exactly where one wants to look.
+
+Find the transient simulation statement we uncommented earlier. Replace it with the following:
+`.tran 0 {VG_tdelay+VG_tpad+tsettle_startlog+logperiods/f0} {VG_tdelay+VG_tpad+tsettle_startlog} 50n`
+
+## Automatic measurements
+
+The simulation includes some handy .meas statements, which tell LTspice to perform some simple analyses after each simulation. 
+
+## Changing parameters
+The simulations included in this repo make heavy use of parameters, which are basically user-defined variables. These parameters are set up using .param statements in the various text blocks on the schematic.
+
+The previous transient simulation was done using a small RF amplitude. Next we will run the simulation with a much larger amplitude.
+
+Find the text object which says ".param Vin_scale=0.1". Right click on it to bring it up in a text editor. Change 0.1 to 1, then hit Enter or click Ok. Run the simulation again. It may take a bit longer to complete (under a minute).
 
 
 
