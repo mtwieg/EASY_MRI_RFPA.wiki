@@ -97,7 +97,7 @@ View the .meas outputs again. They should now show different values:
 * Power efficiency is 0.348416 (34.8%)
 * RF frequency is 5.1MHz
 
-We can see that the effective gain is now about 2dB lower, so the RFPA is passed its 1dB compression point. What if we wanted to find the 1dB compression point more accurately? Well, LTspice doesn't have a fancy feature for this like Cadence does. But we can get something close using parametric sweeps.
+We can see that the effective gain is now about 2dB lower, so the RFPA is past its 1dB compression point. What if we wanted to find the 1dB compression point more accurately? Well, LTspice doesn't have a fancy feature for this like Cadence does. But we can get something close using parametric sweeps.
 
 ## Parametric sweeps
 Find the following line and uncomment it. It should be found in the same text block as the .tran and .ac statements.
