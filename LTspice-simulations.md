@@ -57,7 +57,7 @@ The simulation includes some handy .meas statements, which tell LTspice to perfo
 (screenshot)
 
 Each line starting at "vout_rms_fund..." and ending in "f0" are the outputs of the .meas statements. Each line tells us the following:
-* The RMS output voltage is 13.6992V, 
+* The RMS output voltage is 13.6992V 
 * The voltage gain is 6.45689
 * The output power is 3.75336W
 * The gain in dB is 16.2005dB
@@ -72,7 +72,35 @@ The simulations included in this repo make heavy use of parameters, which are ba
 
 The previous transient simulation was done using a small RF amplitude. Next we will run the simulation with a much larger amplitude.
 
-Find the text object which says ".param Vin_scale=0.1". Right click on it to bring it up in a text editor. Change 0.1 to 1, then hit Enter or click Ok. Run the simulation again. It may take a bit longer to complete (under a minute).
+Find the text object which says ".param Vin_scale=0.1". Right click on it to bring it up in a text editor. Change 0.1 to 1, then hit Enter or click Ok. Run the simulation again. Use the same .tran statement from the previous step, we'll need it. 
+
+It may take a bit longer to complete (under a minute).
+
+Now the waveforms should show significant distortion, as the amplifier is being pushed beyond its compression point.
+
+View the .meas outputs again. They should now show different values:
+* RMS output voltage is 109.854V 
+* Voltage gain is 5.17776
+* Output power is 241.356W
+* Gain in dB is 14.2828dB
+* Power taken from the DC bias is 692.724W
+* Power efficiency is 0.348416 (34.8%)
+* RF frequency is 5.1MHz
+
+We can see that the effective gain is now about 2dB lower, so the RFPA is passed its 1dB compression point. What if we wanted to find the 1dB compression point more accurately? Well, LTspice doesn't have a fancy feature for this like Cadence does. But we can get something close using parametric sweeps.
+
+## Parametric sweeps
+Find the following line and uncomment it. It should be found in the same text block as the .tran and .ac statements.
+
+`;.step oct param Vin_scale 0.0625 1 4`
+
+Run the simulation again. This time, the simulation will repeat many times, each with a different Vin_scale value. The waveforms for each iteration will overlay with each other in the waveform window. It can get quite messy, especially with multiple signals per plot plane. Also note that the trick for calculating average and rms values of traces will not work with swept simulations.
+
+The .meas statements will evaluate on each iteration. View them in the SPICE error log again. This time, for each .meas statement you'll get a list of results, one for each step. The most interesting ones are pout_fund and g_db:
+
+(screenshot)
+
+So this is telling us that the 1dB compression point is very close to step 16, and at step 16 the output power was 208.19W. Therefore, the OP1dB is very close to 208.19W (53.18dBm). Not as fancy as a powerhouse simulation tool like SPECTRE, but definitely a better value proposition!
 
 
 
