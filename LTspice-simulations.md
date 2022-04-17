@@ -65,6 +65,8 @@ Each line starting at "vout_rms_fund..." and ending in "f0" are the outputs of t
 * The power efficiency is 0.00631204 (0.63%)
 * The RF frequency is 5.1MHz
 
+.meas statements are very useful when used correctly, but their syntax is fairly tricky.
+
 ## Changing parameters
 The simulations included in this repo make heavy use of parameters, which are basically user-defined variables. These parameters are set up using .param statements in the various text blocks on the schematic.
 
