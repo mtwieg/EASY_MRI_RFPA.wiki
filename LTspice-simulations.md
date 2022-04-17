@@ -64,7 +64,7 @@ There are some handy tricks for quickly analyzing what's shown in the waveform w
 
 The simulation includes some handy .meas statements, which tell LTspice to perform some simple analyses after each simulation. The results of these measurements are viewable in the SPICE Error Log (many things aside from errors end up there). To view the error log, go to View > SPICE Error Log. You should see something that looks like this:
 
-(screenshot)
+<img src="https://github.com/mtwieg/EASY_MRI_RFPA/blob/main/LTSPICE%20simulations/pics%20for%20wiki/spiceerrorlog_smallvin_closeup.png" width="480">
 
 Each line starting at "vout_rms_fund..." and ending in "f0" are the outputs of the .meas statements. Each line tells us the following:
 * The RMS output voltage is 13.6992V 
@@ -84,9 +84,9 @@ The previous transient simulation was done using a small RF amplitude. Next we w
 
 Find the text object which says ".param Vin_scale=0.1". Right click on it to bring it up in a text editor. Change 0.1 to 1, then hit Enter or click Ok. Run the simulation again. Use the same .tran statement from the previous step, we'll need it. 
 
-It may take a bit longer to complete (under a minute).
-
 Now the waveforms should show significant distortion, as the amplifier is being pushed beyond its compression point.
+
+<img src="https://github.com/mtwieg/EASY_MRI_RFPA/blob/main/LTSPICE%20simulations/pics%20for%20wiki/tran_largevin_waveformsonly_twoperiods.png" width="640">
 
 View the .meas outputs again. They should now show different values:
 * RMS output voltage is 109.854V 
@@ -106,11 +106,10 @@ Find the following line and uncomment it. It should be found in the same text bl
 
 Run the simulation again. This time, the simulation will repeat many times, each with a different Vin_scale value. The waveforms for each iteration will overlay with each other in the waveform window. It can get quite messy, especially with multiple signals per plot plane. Also note that the trick for calculating average and rms values of traces will not work with swept simulations.
 
+<img src="https://github.com/mtwieg/EASY_MRI_RFPA/blob/main/LTSPICE%20simulations/pics%20for%20wiki/tran_sweepvin_waveformsonly_twoperiods.png" width="640">
+
 The .meas statements will evaluate on each iteration. View them in the SPICE error log again. This time, for each .meas statement you'll get a list of results, one for each step. The most interesting ones are pout_fund and g_db:
 
-(screenshot)
+<img src="https://github.com/mtwieg/EASY_MRI_RFPA/blob/main/LTSPICE%20simulations/pics%20for%20wiki/errorlog_aftersweep.png" width="480">
 
 So this is telling us that the 1dB compression point is very close to step 16, and at step 16 the output power was 208.19W. Therefore, the OP1dB is very close to 208.19W (53.18dBm). Not as fancy as a powerhouse simulation tool like SPECTRE, but definitely a better value proposition!
-
-
-
