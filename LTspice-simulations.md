@@ -6,7 +6,7 @@ This page gives a brief overview of how to run the simulations, for new users of
 The LTSPICE simulations directory contains all the necessary files to run the simulations (aside from the installation of LTspice itself).
 There are several pre-made schematic files (.asc extension) set up for different purposes. 
 
-## Running a transient simulation
+## Running an AC simulation
 First open up Easy_RFPA_S2_fixedvalues.asc. You should see a schematic appear similar to below:
 (screenshot)
 
@@ -21,3 +21,7 @@ Several plots should appear in the waveform window. I highly recommend putting L
 
 The demo simulation was set up to run an AC simulation, and the file we loaded displays some basic AC parameters such as the S-parameters (S11, S22, S21), the input and output impedances, and the Rollet stability factor.
 
+## Running a transient simulation
+
+This same .asc file is also capable of running a transient simulation with a couple modifications. 
+In the schematic window, find the text block starting with "; main simulation statement". To edit this text, Ctrl + right click it. This will bring up a text editor as shown below:
