@@ -34,6 +34,8 @@ The demo simulation was set up to run an AC simulation, and the file we loaded d
 This same .asc file is also capable of running a transient simulation with a couple modifications. 
 In the schematic window, find the text block starting with "; main simulation statement". To edit this text, Ctrl + right click it. This will bring up a text editor as shown below:
 
+<img src="https://github.com/mtwieg/EASY_MRI_RFPA/blob/main/LTSPICE%20simulations/pics%20for%20wiki/edit_simcard.png" width="640">
+
 All we want to do is comment out the line starting with ".ac" and uncomment the line starting with ";.tran". Lines starting with a semicolon are commented. After making these changes, click "Ok" on the text editor window.
 
 Once again, run the simulation by clicking the "Run" button on the toolbar. It should complete in a few seconds. Some nonsense may show up in the waveform window, since it was still configured for showing AC analysis results.
