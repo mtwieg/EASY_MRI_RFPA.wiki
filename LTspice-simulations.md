@@ -10,6 +10,7 @@ There are several pre-made schematic files (.asc extension) set up for different
 
 ## Running an AC simulation
 First open up Easy_RFPA_S2_fixedvalues.asc. You should see a schematic appear similar to below:
+
 (screenshot)
 
 Navigate to the repo's LTSPICE directory and open the file "general_AC_plots.plt".
@@ -26,6 +27,7 @@ In the schematic window, find the text block starting with "; main simulation st
 Without doing anything else, click the Run button on the toolbar (looks like a running person). The simulation should only take a few seconds, and will open a blank waveform window.
 
 Click on the waveform window. This will change some of the available options in LTspice's drop-down menus. Select "Plot settings" and then the "Open Plot Settings File" option, as shown below:
+
 (screenshot)
 
 All we want to do is comment out the line starting with ".ac" and uncomment the line starting with ";.tran". Lines starting with a semicolon are commented. After making these changes, click "Ok" on the text editor window.
@@ -50,7 +52,18 @@ There are some handy tricks for quickly analyzing what's shown in the waveform w
 
 ## Automatic measurements
 
-The simulation includes some handy .meas statements, which tell LTspice to perform some simple analyses after each simulation. 
+The simulation includes some handy .meas statements, which tell LTspice to perform some simple analyses after each simulation. The results of these measurements are viewable in the SPICE Error Log (many things aside from errors end up there). To view the error log, go to View > SPICE Error Log. You should see something that looks like this:
+
+(screenshot)
+
+Each line starting at "vout_rms_fund..." and ending in "f0" are the outputs of the .meas statements. Each line tells us the following:
+* The RMS output voltage is 13.6992V, 
+* The voltage gain is 6.45689
+* The output power is 3.75336W
+* The gain in dB is 16.2005dB
+* The power taken from the DC bias is 594.636W
+* The power efficiency is 0.00631204 (0.63%)
+* The RF frequency is 5.1MHz
 
 ## Changing parameters
 The simulations included in this repo make heavy use of parameters, which are basically user-defined variables. These parameters are set up using .param statements in the various text blocks on the schematic.
