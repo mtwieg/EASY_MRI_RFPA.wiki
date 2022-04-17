@@ -3,3 +3,4 @@
 - [[Easy RFPA characterization]]
 - [[Stage 1 (S1)]]
 - [[Stage 2 (S2)]]
+- [[LTspice simulations]]
