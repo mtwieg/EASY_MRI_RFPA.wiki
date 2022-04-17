@@ -39,7 +39,14 @@ Select the waveform window, and once again select Plot Settings > Open Plot Sett
 This simulation logs data for the entire pulse. But for viewing the high-frequency waveforms, it's better to zoom in on just a few AC cycles. This can be done by adjusting the waveform window (click-drag over a region you want to zoom in on). But often it's better to tell the simulation to only log data exactly where one wants to look.
 
 Find the transient simulation statement we uncommented earlier. Replace it with the following:
+
 `.tran 0 {VG_tdelay+VG_tpad+tsettle_startlog+logperiods/f0} {VG_tdelay+VG_tpad+tsettle_startlog} 50n`
+
+This will tell LTspice to only record waveforms over an interval lasting a specific number of RF periods, starting a specific amount of time after the gate bias is applied (to make sure everything has enough to settle into a periodic steady-state). These parameters are set elsewhere in the schematic.
+
+Run the simulation, and you should see that the waveforms span exactly two RF periods (defined by the parameter f0, 5.1MHz by default).
+
+There are some handy tricks for quickly analyzing what's shown in the waveform window. For example, Ctrl + left click on any of the waveform names (for example, V(g1p). The text label above the plot window, not the waveform trace itself!). This will bring up a window which shows the average and RMS values of that waveform, calculated over the current interval. The reason why we set up the interval to last exactly two RF periods is so that these sort of calculations accurately reflect the periodic steady-state behavior of the circuit. Try zooming in on ~1.5 RF periods and then check the RMS/average values again, they will probably be quite different.
 
 ## Automatic measurements
 
