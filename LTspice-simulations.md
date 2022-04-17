@@ -34,13 +34,15 @@ The demo simulation was set up to run an AC simulation, and the file we loaded d
 This same .asc file is also capable of running a transient simulation with a couple modifications. 
 In the schematic window, find the text block starting with "; main simulation statement". To edit this text, Ctrl + right click it. This will bring up a text editor as shown below:
 
-<img src="https://github.com/mtwieg/EASY_MRI_RFPA/blob/main/LTSPICE%20simulations/pics%20for%20wiki/edit_simcard.png" width="640">
+<img src="https://github.com/mtwieg/EASY_MRI_RFPA/blob/main/LTSPICE%20simulations/pics%20for%20wiki/edit_simcard_closeup.png" width="960">
 
 All we want to do is comment out the line starting with ".ac" and uncomment the line starting with ";.tran". Lines starting with a semicolon are commented. After making these changes, click "Ok" on the text editor window.
 
 Once again, run the simulation by clicking the "Run" button on the toolbar. It should complete in a few seconds. Some nonsense may show up in the waveform window, since it was still configured for showing AC analysis results.
 
 Select the waveform window, and once again select Plot Settings > Open Plot Settings File. This time, select "general_tran_plots_twoperiods.plt". A of time-domain waveforms should appear, showing a single RF pulse. The waveforms include the gate, drain, and source voltages of one of the power FETs. 
+
+<img src="https://github.com/mtwieg/EASY_MRI_RFPA/blob/main/LTSPICE%20simulations/pics%20for%20wiki/tran_smallvin_waveformsonly_wholepulse.png" width="640">
 
 ### Zooming in
 
@@ -53,6 +55,8 @@ Find the transient simulation statement we uncommented earlier. Replace it with 
 This will tell LTspice to only record waveforms over an interval lasting a specific number of RF periods, starting a specific amount of time after the gate bias is applied (to make sure everything has enough to settle into a periodic steady-state). These parameters are set elsewhere in the schematic.
 
 Run the simulation, and you should see that the waveforms span exactly two RF periods (defined by the parameter f0, 5.1MHz by default).
+
+<img src="https://github.com/mtwieg/EASY_MRI_RFPA/blob/main/LTSPICE%20simulations/pics%20for%20wiki/tran_smallvin_waveformsonly_twoperiods.png" width="640">
 
 There are some handy tricks for quickly analyzing what's shown in the waveform window. For example, Ctrl + left click on any of the waveform names (for example, V(g1p). The text label above the plot window, not the waveform trace itself!). This will bring up a window which shows the average and RMS values of that waveform, calculated over the current interval. The reason why we set up the interval to last exactly two RF periods is so that these sort of calculations accurately reflect the periodic steady-state behavior of the circuit. Try zooming in on ~1.5 RF periods and then check the RMS/average values again, they will probably be quite different.
 
