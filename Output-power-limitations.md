@@ -12,4 +12,12 @@ So how much pulsed RF power can a FET provide, given these limitations? Let's as
 
 ![image](https://user-images.githubusercontent.com/882613/168476417-d340e252-6493-4dbf-bdcf-b22a28c7e939.png)
 
-3. Now we have the DC bias conditions. For ideal class A operation, the maximum possible power efficiency is 50%. The bias power is 125V*12A=1500W, so the maximum output RF output power would be 750W.
+3. Now we have the DC bias conditions. The max amplitude of the RF output voltage will be equal to the bias voltage (VDS), and the max amplitude of the RF output current will be equal to the bias current (IDS). The max RF power that can be delivered to the load is VDS*IDS/2 (the instantaneous output power varies between 0 and VDS*IDS. The /2 gives the average power over a full AC cycle). This is referred to as the peak envelope power PEP. So PEP=125*12/2=750W. Another way of stating it: For ideal class A operation, the maximum possible power efficiency is 50%. The bias power is 125V*12A=1500W, so the PEP would be 750W.
+
+This is not a realistic analysis, though. 
+1. The FET's current can't swing all the way to zero without causing significant distortion. This is because the FET's transconductance (gm) falls to zero as ids approaches zero. Exactly how much ids can swing depends on the FET and the desired linearity of the amplifier. Simulation is your friend.
+2. The FET's voltage can't swing all the way to zero without causing significant distortion. Like with ids, transconductance will decrease rapidly as vds approaches zero. However, when our FET is a power FET like the IRFP254, a completely different behavior will dominate distortion at low vds. For switching power FETs, the parasitic capacitances typically are extremely nonlinear with respect to vds. Below is the curve of the capacitances vs Vds for the IRFP254:
+
+![image](https://user-images.githubusercontent.com/882613/168477035-24fb75a5-cf1d-4ea5-8a65-762872bf275b.png)
+We can see that as Vds falls below 30V, all the capacitances start increasing quickly. Note the scaling of the axes; on linear axes, the trends are far more abrupt (for LDMOS FETs, this nonlinearity is typically much more benign). Crss in particular rising will have the biggest impact on linearity. To avoid this, vds should stay away from this "knee". Again, simulation is your friend.
+
