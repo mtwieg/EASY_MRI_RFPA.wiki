@@ -19,5 +19,6 @@ This is not a realistic analysis, though.
 2. The FET's voltage can't swing all the way to zero without causing significant distortion. Like with ids, transconductance will decrease rapidly as vds approaches zero. However, when our FET is a power FET like the IRFP254, a completely different behavior will dominate distortion at low vds. For switching power FETs, the parasitic capacitances typically are extremely nonlinear with respect to vds. Below is the curve of the capacitances vs Vds for the IRFP254:
 
 ![image](https://user-images.githubusercontent.com/882613/168477035-24fb75a5-cf1d-4ea5-8a65-762872bf275b.png)
+
 We can see that as Vds falls below 30V, all the capacitances start increasing quickly. Note the scaling of the axes; on linear axes, the trends are far more abrupt (for LDMOS FETs, this nonlinearity is typically much more benign). Crss in particular rising will have the biggest impact on linearity. To avoid this, vds should stay away from this "knee". Again, simulation is your friend.
 
