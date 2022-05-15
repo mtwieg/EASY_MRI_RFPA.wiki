@@ -31,5 +31,10 @@ We can see that as Vds falls below 25V, all the capacitances start increasing qu
 ### SOA adjustments
 The SOA curves we used to derive bias current are valid only for a single pulse, and only when the FET's case temperature Tc is at 25C, and thus the maximum junction-to-case temperature drop (Tjc) was 150C. We likely need repeated pulses with some duty cycle D, meaning the average Tc will rise above ambient. Let's assume the actual case temperature Tc is at 60C. The max junction temperature Tjmax is still 175C, so the max junction-to-case temperature drop (Tjc) is now just 115C, which is 76.7% of the 150C assumed in the datasheet's SOA curve. Based on this, we should derate the maximum bias power by the same fraction, from 190W down to 145.7W. This can be done by changing the bias voltage or current.
 
+A close look at the SOA curves of the IRF630 reveal that the the bias power along each curve is not constant. This can be deduced by the slopes of the curves. If the slope is -1 (on log-log axes) then power is constant. For example, the curve for tp=100us has a slope near -1. For longer pulses (tp=1ms or tp=10ms), the slope is much steeper, and therefore using a lower bias voltage VDS and a higher bias current IDS will yield a higher tolerable bias power. For example, if we choose VDS=50V instead of 100V, then the intercept with the tp=1ms curve gives us a bias current near 6.1A, and thus a bias power of 305W!
+
+![image](https://user-images.githubusercontent.com/882613/168481015-09639eee-0604-47fc-8aef-4bba1f9727ca.png)
+
+
 
 
